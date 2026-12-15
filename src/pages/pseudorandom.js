@@ -51,11 +51,10 @@ const PseudorandomPage = ({ data, location }) => {
         always planned for next quarter.
       </p>
       <p>
-        AI changes that. We use AI at every step of building software, so
-        getting something working takes a fraction of the time it used to. We
-        spend the time we save on the part your users care about: making the
-        tool simple, fast, and obvious to use. You get a better product, and you
-        get it sooner.
+        We use AI at every step of building software, so getting something
+        working takes a fraction of the time it used to. We spend the time we
+        save on the part your users care about, which is making the tool easy to
+        use.
       </p>
 
       <h4>What do we do?</h4>
