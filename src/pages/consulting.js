@@ -37,7 +37,7 @@ const ConsultingPage = ({ data, location }) => {
         entries={[
           { key: `consultant`, value: `Aaron Buxbaum` },
           { key: `builds`, value: `software, with AI` },
-          { key: `offers`, value: `building, training, mentoring` },
+          { key: `offers`, value: [`building`, `training`, `mentoring`] },
           { key: `email`, value: social.email, href: consultingMail },
         ]}
       />
