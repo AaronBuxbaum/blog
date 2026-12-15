@@ -32,7 +32,7 @@ const PseudorandomPage = ({ data, location }) => {
         entries={[
           { key: `company`, value: `Pseudorandom LLC` },
           { key: `builds`, value: `user-friendly tools, with AI` },
-          { key: `offers`, value: `building, training` },
+          { key: `offers`, value: [`building`, `training`] },
           { key: `led_by`, value: `Aaron Buxbaum`, to: `/consulting/` },
           { key: `email`, value: social.email, href: contactMail },
         ]}

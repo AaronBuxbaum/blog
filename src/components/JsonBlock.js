@@ -15,6 +15,28 @@ const Value = ({ value, href, to }) => {
   return text;
 };
 
+const StringValue = (props) => (
+  <>
+    &quot;
+    <Value {...props} />
+    &quot;
+  </>
+);
+
+// An array value renders as a list of strings, e.g. ["building", "training"]
+const ArrayValue = ({ value }) => (
+  <>
+    [
+    {value.map((item, index) => (
+      <React.Fragment key={item}>
+        {index > 0 && `, `}
+        <StringValue value={item} />
+      </React.Fragment>
+    ))}
+    ]
+  </>
+);
+
 // Renders an object-literal style block, e.g. { author: "Aaron Buxbaum", }
 const JsonBlock = ({ entries }) => (
   <div style={blockStyles}>
@@ -22,9 +44,13 @@ const JsonBlock = ({ entries }) => (
     {entries.map(({ key, value, href, to }) => (
       <React.Fragment key={key}>
         <br />
-        &emsp;&emsp;{key}: &quot;
-        <Value value={value} href={href} to={to} />
-        &quot;,
+        &emsp;&emsp;{key}:{" "}
+        {Array.isArray(value) ? (
+          <ArrayValue value={value} />
+        ) : (
+          <StringValue value={value} href={href} to={to} />
+        )}
+        ,
       </React.Fragment>
     ))}
     <br />
