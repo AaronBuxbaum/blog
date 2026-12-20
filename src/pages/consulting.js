@@ -47,10 +47,10 @@ const ConsultingPage = ({ data, location }) => {
       </p>
       <p>
         AI is part of every step of my development process, from planning to
-        code to tests. It means I can get a working app in front of you in a
+        code to tests. That means I can get a working app in front of you in a
         fraction of the time it used to take, without the code turning into a
-        mess you have to throw away later. You get the speed of AI and the
-        judgment of someone who has shipped a lot of software that had to work.
+        mess you have to throw away later (I&#39;ve shipped a lot of software
+        that had to work, and I review everything the AI writes).
       </p>
 
       <h4>Software that had to work</h4>
@@ -106,11 +106,11 @@ const ConsultingPage = ({ data, location }) => {
       <h4>Training</h4>
       <p>
         I also train engineering teams to build software with AI. Training is
-        hands-on and happens in your own codebase, so it sticks. We cover
-        setting up an AI development process, getting good results out of AI
-        tools, and keeping code quality high while you move faster. I can also
-        teach the fundamentals I write about here, like{" "}
-        <Link to="/testing/">testing</Link>,{" "}
+        hands-on and happens in your own codebase, which makes it much easier to
+        keep using once I&#39;m gone. We cover setting up an AI development
+        process, getting good results out of AI tools, and keeping code quality
+        high while you move faster. I can also teach the fundamentals I write
+        about here, like <Link to="/testing/">testing</Link>,{" "}
         <Link to="/code-review/">code review</Link>, and React.
       </p>
       <p>
@@ -121,7 +121,7 @@ const ConsultingPage = ({ data, location }) => {
       <p>
         I also mentor engineers. My career has been straight down the individual
         contributor path, so that&#39;s where I can help the most: becoming a
-        great IC with a robust skillset that companies want. More than 20 of my
+        great IC with the skillset that companies want. More than 20 of my
         mentees have been promoted, hired, or changed careers entirely.
       </p>
       <p>

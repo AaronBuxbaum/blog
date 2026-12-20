@@ -5,25 +5,25 @@ date: "2022-10-13T22:12:03.284Z"
 
 This week, a paper that I'm an author on was published in _Science_: [Real-time dynamic single-molecule protein sequencing on an integrated semiconductor device](https://www.science.org/doi/full/10.1126/science.abo7651). It comes out of Quantum-Si, a company that builds a benchtop machine for sequencing proteins. There are around eighty authors on it, and I did much of the software engineering.
 
-I'm not a biochemist, and the paper is not light reading, but I think it's a great example of what software looks like when it's one part of a much larger piece of science. So, here's my attempt at explaining it for people who write code for a living.
+I'm not a biochemist, and the paper is not light reading, but I think it's a great example of what software looks like when it's one part of a much larger piece of science. This is my attempt at explaining it for people who write code for a living.
 
 ## Why proteins
 
-DNA sequencing has become cheap and routine, and it has changed a lot about how biology is done. The trouble is that DNA is closer to the plan than to the result. Proteins are what actually do the work in a cell, and which proteins are present (and how they've been modified) isn't something that can be fully read off of the genome.
+DNA sequencing has become cheap and routine, and it has changed a lot about how biology is done. The trouble is that DNA is closer to the _plan_ than to the _result_. Proteins are what actually do the work in a cell, and which proteins are present (and how they've been modified) isn't something that can be fully read off of the genome.
 
-Proteins are also much harder to sequence. There are twenty amino acids to tell apart instead of four bases. A cell has well over 10,000 different proteins, in amounts that vary enormously. Worst of all, proteins can't be copied. A lot of DNA sequencing depends on making many copies of a molecule so that there's enough signal to read, and there's no equivalent trick for a protein. If we want to read one, we have to be able to see a single molecule.
+Proteins are also much harder to sequence. There are twenty amino acids to tell apart instead of four bases, and a cell has well over 10,000 different proteins, in amounts that vary enormously. Worst of all, proteins can't be copied! A lot of DNA sequencing depends on making many copies of a molecule so that there's enough signal to read, and there's no equivalent trick for a protein. If we want to read one, we have to be able to see a single molecule.
 
 ## How it works
 
 The approach in the paper starts by cutting proteins into shorter pieces, called peptides, and anchoring each one at the bottom of a tiny well on a semiconductor chip. Then, two kinds of molecules are added to the liquid above them.
 
-The first kind are _recognizers_. These are proteins that have been engineered to grab onto whichever amino acid is at the exposed end of a peptide, and each one carries a fluorescent dye. A recognizer doesn't grab on and stay there. It binds, lets go, and binds again, over and over, and the chip sees a flash of light each time.
+The first kind are _recognizers_. These are proteins that have been engineered to grab onto whichever amino acid is at the exposed end of a peptide, and each one carries a fluorescent dye. A recognizer doesn't grab on and stay there; it binds, lets go, and binds again, over and over, and the chip sees a flash of light each time.
 
 The second kind are _aminopeptidases_, which are enzymes that cut the end amino acid off of the peptide. Every so often one of them does its job, a new amino acid is exposed, and the pattern of flashes changes.
 
 ![A peptide anchored at the bottom of a well, with a recognizer on its end amino acid and an aminopeptidase nearby](well.svg)
 
-What I find clever is where the information comes from. One recognizer can bind to several different amino acids, but it holds on to each of them for a different amount of time. For one of the recognizers in the paper, a typical flash lasted about 2.5 seconds on phenylalanine, 0.7 seconds on tyrosine, and 0.3 seconds on tryptophan. So, the identity of the amino acid is in the rhythm of the flashing, and not only in which dye is lit up.
+What I find clever is where the information comes from. One recognizer can bind to several different amino acids, but it holds on to each of them for a different amount of time. For one of the recognizers in the paper, a typical flash lasted about 2.5 seconds on phenylalanine, 0.7 seconds on tyrosine, and 0.3 seconds on tryptophan. In other words, the identity of the amino acid is in the rhythm of the flashing, and not only in which dye is lit up.
 
 ![Light from one well over time, with long, short, and medium flashes separated by cuts](trace.svg)
 
@@ -31,13 +31,13 @@ The paper uses three recognizers, and between them they cover seven amino acids,
 
 ![Typical flash length for each of the seven amino acids, grouped by recognizer](durations.svg)
 
-The chip itself is just as unusual. Most instruments tell dyes apart by color, which needs optical filters. This one tells them apart by timing: after each pulse of the laser, a dye keeps glowing for a few nanoseconds, and different dyes fade at different rates. The chip measures how much light arrives early versus late after each pulse, and that ratio identifies the dye. Since it's timing the light anyway, it can also ignore the laser itself, which is what lets all of this fit on a chip in a box that sits on a bench.
+The chip itself is just as unusual. Most instruments tell dyes apart by color, which needs optical filters; this one tells them apart by timing: after each pulse of the laser, a dye keeps glowing for a few nanoseconds, and different dyes fade at different rates. The chip measures how much light arrives early versus late after each pulse, and that ratio identifies the dye. Since it's timing the light anyway, it can also ignore the laser itself, which is what lets all of this fit on a chip in a box that sits on a bench.
 
 ![Two dyes fading at different rates after a laser pulse, with two collection windows](bins.svg)
 
 ## Where the software comes in
 
-From a software point of view, the output of all of that chemistry and physics is a very large number of noisy time series: one signal for every well on the chip, recorded over a run that lasts for hours. None of them say "leucine". Getting from there to a sequence takes a few steps, which the paper describes in its methods.
+From a software point of view, the output of all of that chemistry and physics is a very large number of noisy time series: one signal for every well on the chip, recorded over a run that lasts for hours. None of them say "leucine", and getting from there to a sequence takes a few steps (the paper describes them in its methods).
 
 First, the flashes have to be found. For each well, the software estimates what the background noise looks like, and then watches the signal as it comes in, deciding at each point whether it's looking at background or at a pulse. The background drifts over the course of a run, so that estimate has to keep updating as it goes.
 
@@ -59,6 +59,6 @@ It's also upfront about the limits. For now, the recognizers cover seven of the 
 
 ## What I took from it
 
-What stands out to me is how much of modern science is software. The chemistry and the chip are what make the measurement possible, and I can't take any credit for those. However, the instrument doesn't produce an answer. It produces a signal, and everything between that signal and a result a scientist can use is code that someone has to write, test, and keep running.
+What stands out to me is how much of modern science is software. The chemistry and the chip are what make the measurement possible, and I can't take any credit for those. However, the instrument doesn't produce an answer -- it produces a signal, and everything between that signal and a result a scientist can use is code that someone has to write, test, and keep running.
 
 For what it's worth, I'd recommend that kind of work to any software engineer who gets the chance. Being the person in the room who knows the least about the subject is uncomfortable, and it's also a very good way to learn.

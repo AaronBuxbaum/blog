@@ -6,15 +6,15 @@ date: "2026-11-25T03:46:03.284Z"
 > "Simplicity is a great virtue but it requires hard work to achieve it and education to appreciate it. And to make matters worse: complexity sells better."
 > _Edsger Dijkstra_
 
-I've had this quote saved for years, along with a few others from Dijkstra, with the intention of writing something about simplicity. I never got around to it, mostly because it felt like there wasn't much to add. Everyone agrees that simple code is better, and then everyone goes back to work and writes something complicated.
+I've had this quote saved for years, along with a few others from Dijkstra, with the intention of writing something about simplicity. I never got around to it, mostly because it felt like there wasn't much to add; everyone agrees that simple code is better, and then everyone goes back to work and writes something complicated.
 
-I think it's worth finishing now, because the economics around the quote have changed. Dijkstra's point was that simplicity is expensive: it takes hard work to get there. What kept complexity somewhat in check was that it took work, too. Somebody had to type out the extra layer of abstraction, the configuration system, and the six classes where one function would have done. That work is now close to free.
+I'm finishing it now because the economics around the quote have changed. Dijkstra's point was that simplicity is expensive: it takes hard work to get there. What kept complexity somewhat in check was that it took work, too -- somebody had to type out the extra layer of abstraction, the configuration system, and the six classes where one function would have done. That work is now close to free.
 
 ## Complexity got cheap
 
-Ask a coding agent for a small feature, and there's a good chance that it comes back with more than was asked for. There will be error handling for cases that can't happen, options that nobody requested, and a helper module for something that's used once. None of it is wrong, exactly. It all looks careful and professional, which is the problem.
+Ask a coding agent for a small feature, and there's a good chance that it comes back with more than was asked for. There will be error handling for cases that can't happen, options that nobody requested, and a helper module for something that's used once. None of it is wrong, exactly, and it all looks careful and professional, which is what makes it hard to push back on.
 
-Here's the kind of thing I mean. Ask for a function that formats a price, and it's common to get back something like this:
+For example, ask for a function that formats a price, and it's common to get back something like this:
 
 ```
 type FormatPriceOptions = {
@@ -50,21 +50,21 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" 
 export const formatPrice = (cents: number) => usd.format(cents / 100);
 ```
 
-The first version isn't wrong. It has three options that nobody asked for, a check for a `null` that no caller ever passes, and a `try` around an error that only shows up for a currency code we never pass. Each of those is something that a reviewer has to read, and that the next change has to keep working.
+The first version isn't wrong, but it has three options that nobody asked for, a check for a `null` that no caller ever passes, and a `try` around an error that only shows up for a currency code we never pass. Each of those is something that a reviewer has to read, and that the next change has to keep working.
 
 > "There are two ways of constructing a software design: one way is to make it so simple that there are obviously no deficiencies, and the other way is to make it so complicated that there are no obvious deficiencies."
 > _Tony Hoare_
 
-Hoare said that in 1980, and I can't think of a better description of generated code. As I mentioned in [Code Review for AI-Written Code](/code-review-for-ai-written-code/), a model writes code that looks confident whether it's right or not. Code with no _obvious_ deficiencies is what it produces by default. Getting to code that obviously has none still takes the hard work that Dijkstra was talking about, and that work hasn't gotten any cheaper.
+Hoare said that in 1980, and I can't think of a better description of generated code! As I mentioned in [Code Review for AI-Written Code](/code-review-for-ai-written-code/), a model writes code that looks confident whether it's right or not. Code with no _obvious_ deficiencies is what it produces by default. Getting to code that obviously has none still takes the hard work that Dijkstra was talking about, and that work hasn't gotten any cheaper.
 
-The second half of his quote has aged well, too. Complexity still sells better. A demo with twelve features is more impressive than a demo with three, and a 2,000-line pull request looks like more got done than a 200-line one. When the larger version costs the same to produce as the smaller one, it's very hard to argue for the smaller one in a meeting.
+The second half of Dijkstra's quote has aged well, too: complexity still sells better. A demo with twelve features is more impressive than a demo with three, and a 2,000-line pull request looks like more got done than a 200-line one. When the larger version costs the same to produce as the smaller one, it's very hard to argue for the smaller one in a meeting.
 
 ## Why it still matters
 
 > "Simplicity is prerequisite for reliability."
 > _Edsger Dijkstra_
 
-The cost of complexity was never really in the writing. It's in everything that comes afterwards: every line has to be read by a reviewer, understood by whoever debugs it, and worked around by whoever changes it next. Those costs haven't moved.
+The cost of complexity was never really in the writing; it's in everything that comes afterwards. Every line has to be read by a reviewer, understood by whoever debugs it, and worked around by whoever changes it next, and those costs haven't moved.
 
 ![The life of a line of code: an agent shrinks the writing, but reviewing, debugging, and changing cost what they always did](life.svg)
 
@@ -77,7 +77,7 @@ There's an argument that this doesn't matter anymore, since the agent can read t
 > "The art of programming is the art of organizing complexity."
 > _Edsger Dijkstra_
 
-If the writing is free, then the organizing is the job. Here are a few things that I'd suggest.
+If the writing is free, then the organizing is the job. There are a few things that I'd suggest:
 
 1. Ask for the smaller version. After an agent produces a change, ask it what could be removed while still solving the problem. It's usually quite good at this when asked, and it almost never does it on its own.
 2. Say what you don't want. A request like "no new dependencies, no new configuration options, and no handling for cases that can't happen" removes a lot of the padding before it's written.
@@ -85,4 +85,4 @@ If the writing is free, then the organizing is the job. Here are a few things th
 4. Count deletions as progress. A change that removes 300 lines and keeps the behavior the same is one of the most valuable things that can go into a codebase, and agents make these cheap to produce as well.
 5. Keep saying no to features. The cheapest code to maintain is the code that was never added. The fact that a feature now takes an afternoon to build doesn't mean that the product is better with it.
 
-Simplicity was always hard work, and it's still hard work. What has changed is that it used to be one of several expensive things about writing software, and now it's close to the only one. I'd recommend spending the time there.
+Simplicity was always hard work, and it still is. What has changed is that it used to be one of several expensive things about writing software, and now it's close to the only one, so I'd recommend spending the time you save on writing code on making it simpler.
